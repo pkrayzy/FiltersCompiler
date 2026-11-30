@@ -1,6 +1,6 @@
 !
 ! Title: Krayzylist
-! Last modified: 2026-11-29T17:26:04.722Z
+! Last modified: 2026-11-30T00:59:30.926Z
 !
 ! Compiled by @adguard/hostlist-compiler v0.0.0
 !
@@ -36,7 +36,6 @@ OpenSans-*00*$font
 /airgapWrapper.js
 /analytics-library-entry-getCustomTrackingId.js$script
 /AppMeasurement.min.js$script
-/cxense-candy.js
 /display-ads.*$script
 /eu_cookie_compliance.min.js
 /gdpr-footer-link.ts-*.js$script
@@ -162,7 +161,6 @@ semafor.com##div[class^="styles_floatingBanner"]
 soundguys.com##div[data-ad-type],.e_gd.e_f
 techcrunch.com,nbcsports.com##.DCDOr
 thekitchentoday.com##.inline-subscribe
-theverge.com##div[class]:has(> div[data-concert])
 thurrott.com##div[data-concert],[data-thurrott-section="inline-form"]
 tunein.com##[class^="bottom-banner-module_"]
 tunein.com##[class^="upsell-module_"]
@@ -179,7 +177,6 @@ variety.com##[class^="u-margin-"]
 vox.com,theverge.com##.duet--article--boosted-post-wrapper
 vox.com,theverge.com##.duet--layout--rail > div[class]:has(> div[class] > div[data-concert])
 whathifi.com##.slice-container-newsletterForm,.sponsored-post--placeholder,#top-leaderboard,.ad-unit,.sponsored-card
-wikipedia.org###centralNotice
 windowscentral.com##[class="ad-unit"]
 wsj.com##[aria-label="What to Read Next"],[data-inset_type="newsletterinset"]
 wsj.com##article > [class^="css-"] > [class^="css-"]:has([class$="-VideoWrapper"])
@@ -257,7 +254,7 @@ bloomberg.com,ft.com,nytimes.com,theverge.com#%#//scriptlet('set-local-storage-i
 bloomberg.com,ft.com,nytimes.com,theverge.com#%#//scriptlet('set-session-storage-item', '/*/', '$remove$')
 !
 ! Title: Scriptlets
-! Last modified: 2026-11-29T17:26:05.049Z
+! Last modified: 2026-11-30T00:59:31.234Z
 !
 ! Compiled by @adguard/hostlist-compiler v0.0.0
 !
@@ -896,21 +893,3 @@ tz.de##article > p[class^="id-Story-"] ~ div[class*="img_"]
 ! NOTE: Ad-Shield end ⬆️
 ! !SECTION: Ad-Shield
 ! END: Ad-Shield ad reinsertion
-! YouTube ads (for old and new ads)
-! youtube.com - white screen with skip button
-! I am not sure why we need this, commented out
-! !#if (!adguard_app_ios && !adguard_ext_android_cb)
-! @@||youtube.com/get_video_info
-! !#endif
-!
-! Rules that are restricted to one or more domains.
-! This section contain any type of rule grouped by domain.
-!
-! remove anti-adb
-! !#if (!adguard_ext_firefox)
-! www.youtube.com#%#(()=>{const wrapper=(target,thisArg,args)=>{let result=Reflect.apply(target,thisArg,args);try{const decoded=atob(result);if(decoded.includes('bkaEnforcementMessage')){const modifiedContent=decoded.replace(/\n.\n.auxiliaryUi\.messageRenderers\.bkaEnforcementMessageViewModel\.displayType.\dENFORCEMENT_MESSAGE_VIEW_MODEL_DISPLAY_TYPE_[A-Z]+\n.\n.auxiliaryUi\.messageRenderers\.bkaEnforcementMessageViewModel\.isVisible.{2}(?:tru|fals)e/,'');const encodeToBase64=btoa(modifiedContent);return encodeToBase64}}catch(e){} return result};const handler={apply:wrapper};window.Array.prototype.join=new Proxy(window.Array.prototype.join,handler)})();
-! www.youtube.com#%#//scriptlet('trusted-replace-fetch-response', '/"auxiliaryUi":\{"messageRenderers":\{"bkaEnforcementMessageViewModel.*?e\}\}\}\,/', '', 'player?')
-! www.youtube.com#%#//scriptlet('trusted-replace-xhr-response', '/"auxiliaryUi":\{"messageRenderers":\{"bkaEnforcementMessageViewModel.*?e\}\}\}\,/', '', '/playlist\?list=|player\?|watch\?[tv]=/')
-! www.youtube.com#%#//scriptlet('set-constant', 'ytInitialPlayerResponse.auxiliaryUi.messageRenderers.bkaEnforcementMessageViewModel', 'undefined')
-! !#endif
-! main youtube page - changing view for the first row of elements
