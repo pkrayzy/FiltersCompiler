@@ -347,8 +347,8 @@
 				"ios"
 			],
 			"trustLevel": "full",
-			"version": "2.1.38.80",
-			"timeUpdated": "2026-12-01T18:28:59+0000",
+			"version": "2.1.38.81",
+			"timeUpdated": "2026-12-02T23:43:08+0000",
 			"languages": [],
 			"tags": [
 				45,
